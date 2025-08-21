@@ -1,44 +1,45 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { View, StyleSheet, Text, Button } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+// import AudioMixer from './src/components/AudioMixer'; // Adjust the import path as needed
+// import DotGrid from './src/components/DotGrid';
+// import MainPlayer from './src/components/MainPlayer';
+// import Mixer from './src/components/Mixer';
+// import NatureSound from './src/components/NatureSound';
+import Nature from './src/components/Nature';
+import Player from './src/components/Player';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+const App = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.header}>Nature Sound</Text>
+      <View style={styles.content}>
+        {/* <Mixer /> */}
+        {/* <NatureSound /> */}
+        {/* <Nature /> */}
+        <Player />
+      </View>
+    </SafeAreaView>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
+};
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f3eaf7ff',
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#bf49fbff',
+    textAlign: 'center',
+    paddingVertical: 16,
+  },
+  content: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 5,
+    flexDirection: 'column-reverse',
   },
 });
 
